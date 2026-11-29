@@ -978,7 +978,7 @@
               <p class="autoplay-hint" id="featAutoplayHint" hidden>▶ Tap play — hear today's featured beat</p>
               <div class="flat-deliver">
                 <span class="fd-row">You get: <b id="featDeliverFiles">MP3 + WAV converted from MP3</b> — that's the full delivery.</span>
-                <span class="fd-no">No stems · No trackouts.</span>
+                <span class="fd-no" id="featNoStems">No stems · No trackouts.</span>
                 <span class="fd-fine" id="featDeliverFine">WAV converted from MP3. If it's not listed here, it's not included.</span>
               </div>
               <div class="player-buy">
@@ -2488,6 +2488,8 @@
         if (files) files.textContent = extra.deliverFiles;
         var fine = document.getElementById("featDeliverFine");
         if (fine) fine.textContent = extra.deliverFine;
+        var noStems = document.getElementById("featNoStems");
+        if (noStems) noStems.style.display = /stems/.test(extra.deliverFiles) ? "none" : "";
         var bigBtn = document.getElementById("flatBigPlay");
         if (bigBtn) bigBtn.setAttribute("aria-label", "Play " + beat.title);
         /* the card's play button mirrors the new pick's state in the
