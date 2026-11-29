@@ -2709,6 +2709,8 @@
           order.push(beat.id);
           var extra = FEAT_EXTRA[beat.id] || {};
           var secs = lenToSecs(beat.len);
+          var stemBit = "";
+          (beat.files || []).forEach(function(f){ if (/stems/.test(f)) stemBit = " + " + f; });
           var row = document.createElement("article");
           row.className = "track-row";
           row.setAttribute("data-beat-id", beat.id);
@@ -2717,7 +2719,7 @@
             '<button class="row-play" type="button" aria-label="Play ' + beat.title + '">▶</button>' +
             '<div class="row-main"><div class="row-title-line"><h3 class="row-title">' + beat.title + '</h3>' +
             '<span class="row-feat" hidden>★ Featured today</span><span class="row-sold" hidden>Sold</span></div>' +
-            '<p class="row-meta">' + beat.bpm + ' · Key ' + beat.key + ' · ' + beat.len + ' · WAV + MP3</p>' +
+            '<p class="row-meta">' + beat.bpm + ' · Key ' + beat.key + ' · ' + beat.len + ' · WAV + MP3' + stemBit + '</p>' +
             '<div class="row-seek-wrap"><input class="row-seek" type="range" min="0" max="' + secs + '" step="0.1" value="0" aria-label="Seek through ' + beat.title + '" />' +
             '<span class="row-time">0:00 / ' + beat.len + '</span></div></div>' +
             '<div class="row-buy"><span class="row-price-stack"><span class="row-price-line">' + pricePairHTML(beat, "row-price", "") + '</span>' +
