@@ -467,6 +467,8 @@
       .row-main{flex:1 1 170px;min-width:0}
       .row-title-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
       .row-title{font-family:var(--display);text-transform:uppercase;font-size:1.08rem;line-height:1.05;margin:0;letter-spacing:.02em}
+      .row-title a{color:inherit;text-decoration:none}
+      .row-title a:hover{color:var(--gold-bright);text-decoration:underline}
       .row-feat{font-family:var(--display);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--gold-ink);border:1.5px solid #0a0a05;border-radius:4px;padding:3px 7px;box-shadow:2px 2px 0 #0a0a05;line-height:1}
       .row-feat[hidden]{display:none}
       .row-meta{margin:3px 0 0;font-size:.8rem;font-weight:700;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2719,7 +2721,7 @@
           row.innerHTML =
             '<div class="row-thumb"><img src="' + beat.cover + '" alt="' + (extra.coverAlt || (beat.title + " cover art")) + '" loading="lazy" /></div>' +
             '<button class="row-play" type="button" aria-label="Play ' + beat.title + '">▶</button>' +
-            '<div class="row-main"><div class="row-title-line"><h3 class="row-title">' + beat.title + '</h3>' +
+            '<div class="row-main"><div class="row-title-line"><h3 class="row-title"><a href="beats/' + beat.id + '.html">' + beat.title + '</a></h3>' +
             '<span class="row-feat" hidden>★ Featured today</span><span class="row-sold" hidden>Sold</span></div>' +
             '<p class="row-meta">' + beat.bpm + ' · Key ' + beat.key + ' · ' + beat.len + ' · WAV + MP3' + stemBit + '</p>' +
             '<div class="row-seek-wrap"><input class="row-seek" type="range" min="0" max="' + secs + '" step="0.1" value="0" aria-label="Seek through ' + beat.title + '" />' +
@@ -2754,7 +2756,7 @@
           }
           rec.playBtn.addEventListener("click", function(e){ e.stopPropagation(); toggleRow(beat.id); });
           row.addEventListener("click", function(e){
-            if (e.target.closest("input") || e.target.closest("button")) return;
+            if (e.target.closest("input") || e.target.closest("button") || e.target.closest("a")) return;
             toggleRow(beat.id);
           });
           rec.audio.addEventListener("play", function(){
