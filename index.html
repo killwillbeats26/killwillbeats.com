@@ -3483,8 +3483,11 @@ function queueNext(){
            track instead of sitting on a placeholder, and its play
            button starts that beat when autoplay was blocked. If the
            featured beat is already playing, setCurrent reads its row
-           audio's own state, so the bar's play icon is right. */
-        if (typeof currentFeaturedId !== "undefined" && rows[currentFeaturedId]) setCurrent(currentFeaturedId);
+           audio's own state, so the bar's play icon is right. A beat
+           page's Listen link (?play=<slug>) already put its beat in
+           the bar above (currentId is set), so don't overwrite it
+           with the featured beat. */
+        if (!currentId && typeof currentFeaturedId !== "undefined" && rows[currentFeaturedId]) setCurrent(currentFeaturedId);
       })();
 
       /* ============ cart drawer ============ */
