@@ -2617,6 +2617,9 @@
            and lights up the beat's row in the Vault list and the
            player bar. */
         (function(){
+          /* a beat page's Listen link owns this load (?play=<slug>):
+             let it pick the beat instead of autoplaying the featured one */
+          try { if (new URLSearchParams(window.location.search).get("play")) return; } catch(e){}
           var tries = 0;
           function attempt(){
             var a = document.getElementById("audio-" + currentFeaturedId);
@@ -2900,6 +2903,28 @@
           if (rec.audio.paused){ setCurrent(id); if (rec.audio.readyState < 3) barLoading(true); playAudio(rec.audio); }
           else rec.audio.pause();
         }
+        /* deep link from a beat page: ?play=<slug> loads that beat into
+           the one bottom-bar player and starts it — the same path as
+           tapping its Vault row (setCurrent + row audio), so the
+           one-song-at-a-time rule holds. If the browser blocks autoplay
+           with sound on this load, the beat still lands in the bar,
+           paused, one tap from playing. The param comes off the URL
+           once handled, like the Stripe return params. */
+        (function(){
+          var qp = null;
+          try { qp = new URLSearchParams(window.location.search); } catch(e){ return; }
+          var id = qp ? qp.get("play") : null;
+          if (!id || !rows[id]) return;
+          setCurrent(id);
+          var a = rows[id].audio;
+          if (a && a.readyState < 3) barLoading(true);
+          if (a) playAudio(a);
+          try {
+            qp.delete("play");
+            var qs = qp.toString();
+            history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          } catch(e){}
+        })();
         /* catalog step: one slot up / down the fixed Vault list.
            Only the session queue's Previous fallback uses it (when
            nothing played earlier this session); Next never does. */
