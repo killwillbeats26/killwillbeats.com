@@ -975,7 +975,7 @@
               <h3 class="player-title" id="featTitle">Flatline</h3>
               <div class="pills" id="featPills"><span class="pill gold"><b>129</b>&nbsp;BPM</span><span class="pill">Key&nbsp;<b>B♭ minor</b></span><span class="pill"><b>3:28</b></span><span class="pill">Prod. Kill Will</span></div>
               <div class="feat-switch-row">
-                <span class="feat-switch-note" id="featSwitchNote">Now featuring: Flatline — today's pick from the 42 beats for sale. A new random beat takes this spot tomorrow.</span>
+                <span class="feat-switch-note" id="featSwitchNote">Now featuring: Flatline — today's pick from the 43 beats for sale. A new random beat takes this spot tomorrow.</span>
               </div>
               <p class="feat-sale-note" id="featSaleNote">Featured sale — this beat is <b>on sale</b> today. If it sells, a new featured beat takes its place on sale today.</p>
               <p class="autoplay-hint" id="featAutoplayHint" hidden>▶ Tap play — hear today's featured beat</p>
@@ -1010,7 +1010,7 @@
             <p><b>Pay over time.</b> Every beat's row shows its own Afterpay option, figured from its own price: beats up to <b>$2,000</b> split into <b>4 interest-free payments</b>. <b>Klarna</b> and <b>Affirm</b> are also available at checkout. First come, first served still rules: once it's yours, it's pulled for good.<span class="ap-fine">US buyers · subject to approval · late fees may apply.</span></p>
             <span class="ap-badges-row"><img class="logo-afterpay" src="assets/pay-afterpay-cutout.svg" alt="Afterpay" /><img class="logo-klarna" src="assets/pay-klarna-cutout.svg" alt="Klarna" /><img class="logo-affirm" src="assets/pay-affirm-cutout.svg" alt="Affirm" /></span>
           </div>
-          <!-- THE LIST : all 42 beats for sale, compact rows.
+          <!-- THE LIST : all 43 beats for sale, compact rows.
                Rows are rendered from the BEATS catalog by the track-list
                script below the featured-beat script: cover thumb shown
                whole with the play button beside it (never on the art),
@@ -1024,7 +1024,7 @@
             <div class="search-bubble" role="search">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
               <input id="vaultSearch" type="search" placeholder="Search beats — name, BPM, key…" aria-label="Search beats in the Vault by name, BPM or key" autocomplete="off" />
-              <span class="search-count" id="vaultSearchCount">42 beats</span>
+              <span class="search-count" id="vaultSearchCount">43 beats</span>
               <button class="search-clear" id="vaultSearchClear" type="button" aria-label="Clear search" hidden>✕</button>
             </div>
           </div>
@@ -1038,7 +1038,7 @@
             <p class="promo-sub">The next five beats sold on this site go for <b>$500 off each beat's own price</b> — a $599 beat rings up $99. When the five are gone, every price goes back to full.</p>
             <span class="promo-count" id="promoCount">5 of 5 remaining</span>
           </div>
-          <div class="track-list" id="trackList" aria-label="All 42 beats for sale"></div>
+          <div class="track-list" id="trackList" aria-label="All 43 beats for sale"></div>
         </div>
       </section>
 
@@ -1601,6 +1601,10 @@
           files:["WAV master","MP3"], noStems:true,
           deliverNote:"WAV master + MP3 only — no stems, no trackouts. Original WAV master.",
           audio:"assets/frostbite.mp3", cover:"assets/frostbite-cover.jpg" },
+        { id:"ankh", title:"Ankh", price:599, stripeUrl:"https://buy.stripe.com/14A5kD13seYvbDGdxafrW0I", bpm:"167 BPM", key:"D♯ minor", len:"4:44",
+          files:["MP3","WAV converted from MP3"], noStems:true,
+          deliverNote:"MP3 + WAV only — no stems, no trackouts. WAV converted from MP3.",
+          audio:"assets/ankh.mp3", cover:"assets/ankh-cover.jpg" },
         { id:"heater", title:"Heater", price:1499, stripeUrl:"https://buy.stripe.com/28E28r3bAbMj9vyfFifrW0D", bpm:"129 BPM", key:"D minor", len:"3:21",
           files:["WAV master","MP3","11 stems"],
           deliverNote:"WAV master + MP3 + 11 stems. Original WAV master.",
@@ -2388,6 +2392,7 @@
         "trap-house": { seconds:164, coverAlt:"Trap House cover art — white chalk brush letters, gold crown, chains and cash", pills:'<span class="pill gold"><b>144</b>&nbsp;BPM</span><span class="pill">Key&nbsp;<b>A minor</b></span><span class="pill"><b>2:44</b></span><span class="pill">Prod. Kill Will</span>', deliverFiles:"WAV master + MP3", deliverFine:"Original WAV master. If it's not listed here, it's not included." },
         "nightmare": { seconds:170, coverAlt:"Nightmare cover art — red horror drip letters, gold crown, chains and cash", pills:'<span class="pill gold"><b>150</b>&nbsp;BPM</span><span class="pill">Key&nbsp;<b>G minor</b></span><span class="pill"><b>2:50</b></span><span class="pill">Prod. Kill Will</span>', deliverFiles:"WAV master + MP3", deliverFine:"Original WAV master. If it's not listed here, it's not included." },
         "frostbite": { seconds:179, coverAlt:"Frostbite cover art — ice-shard letters, gold crown, chains and cash", pills:'<span class="pill gold"><b>144</b>&nbsp;BPM</span><span class="pill">Key&nbsp;<b>C♯ major</b></span><span class="pill"><b>2:59</b></span><span class="pill">Prod. Kill Will</span>', deliverFiles:"WAV master + MP3", deliverFine:"Original WAV master. If it's not listed here, it's not included." },
+        ankh: { seconds:284, coverAlt:"Ankh cover art — large golden ankh with hieroglyphic engraving and a golden glow, ANKH in engraved bone-white and gold letters, gold chains, stacks of cash and smoke on black", pills:'<span class="pill gold"><b>167</b>&nbsp;BPM</span><span class="pill">Key&nbsp;<b>D♯ minor</b></span><span class="pill"><b>4:44</b></span><span class="pill">Prod. Kill Will</span>', deliverFiles:"MP3 + WAV converted from MP3", deliverFine:"WAV converted from MP3. If it's not listed here, it's not included." },
         "short-fuse": { seconds:127, coverAlt:"Short Fuse cover art — flaming orange letters, gold crown, chains and cash", pills:'<span class="pill gold"><b>200</b>&nbsp;BPM</span><span class="pill">Key&nbsp;<b>D minor</b></span><span class="pill"><b>2:07</b></span><span class="pill">Prod. Kill Will</span>', deliverFiles:"WAV master + MP3", deliverFine:"Original WAV master. If it's not listed here, it's not included." },
         "last-call": { seconds:132, coverAlt:"Last Call cover art — red neon script letters, gold crown, chains and cash", pills:'<span class="pill gold"><b>192</b>&nbsp;BPM</span><span class="pill">Key&nbsp;<b>A minor</b></span><span class="pill"><b>2:12</b></span><span class="pill">Prod. Kill Will</span>', deliverFiles:"WAV master + MP3", deliverFine:"Original WAV master. If it's not listed here, it's not included." },
         "night-vision": { seconds:189, coverAlt:"Night Vision cover art — green stencil letters, gold crown, chains and cash", pills:'<span class="pill gold"><b>129</b>&nbsp;BPM</span><span class="pill">Key&nbsp;<b>D minor</b></span><span class="pill"><b>3:09</b></span><span class="pill">Prod. Kill Will</span>', deliverFiles:"MP3 + WAV converted from MP3", deliverFine:"WAV converted from MP3. If it's not listed here, it's not included." },
